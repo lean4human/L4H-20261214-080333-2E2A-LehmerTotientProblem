@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a composite natural number $n>1$ such that $\\varphi(n)$ divides $n-1$?",
+      "id": "en-statement",
+      "lean_fragment": "∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在合数 $n>1$，使得 $\\varphi(n)$ 整除 $n-1$？",
+      "id": "zh-statement",
+      "lean_fragment": "∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Euler’s totient function $\\varphi(n)$ counts the positive integers less than $n$ that are coprime to $n$.",
+      "id": "en-totient",
+      "lean_fragment": "Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "欧拉函数 $\\varphi(n)$ 表示小于 $n$ 且与 $n$ 互素的正整数个数。",
+      "id": "zh-totient",
+      "lean_fragment": "Nat.totient n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ffa7e426820cfac1e5741f580acaa98bc5d9825",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish the existence of a composite counterexample. A disproof would rule out every composite counterexample and establish Lehmer’s conjecture.",
+      "credit": "D. H. Lehmer proposed the conjecture in 1932 and ruled out composite solutions with fewer than seven distinct prime factors. Manuel Norman restated the question and derived necessary conditions in 2021. The Formal Conjectures authors supplied the Lean statement.",
+      "motivation": "Euler’s totient equals one less than the number at every prime. Lehmer asked whether divisibility by the totient already forces primality.",
+      "statement": "Does there exist a composite natural number $n>1$ such that $\\varphi(n)$ divides $n-1$?",
+      "title": "Lehmer’s totient problem"
+    },
+    "zh": {
+      "contribution": "证明冻结命题可确定存在合数反例。否证冻结命题可排除所有合数反例，从而证明 Lehmer 的猜想。",
+      "credit": "D. H. Lehmer 于 1932 年提出猜想，并排除了不同素因子少于七个的合数解。Manuel Norman 于 2021 年重述问题并给出必要条件。Formal Conjectures 作者组提供了 Lean 表述。",
+      "motivation": "对任意素数，欧拉函数值恰好等于该数减一。Lehmer 由此追问，若欧拉函数值能整除该数减一，是否就能判定该数为素数。",
+      "statement": "是否存在合数 $n>1$，使得 $\\varphi(n)$ 整除 $n-1$？",
+      "title": "Lehmer 欧拉函数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-080333-2E2A-LehmerTotientProblem",
+  "review_scope": {
+    "boundary_cases": "n > 1 排除 0 和 1，也保证 n - 1 与通常的非截断差一致。n = 2 时 φ(2) = 1 整除 1，但素性条件使它不成为候选。",
+    "correspondence": {
+      "conclusion": "冻结命题 P 断言存在至少一个合数 n 满足 φ(n) ∣ n − 1。证明 P 提供原猜想的反例存在性。否证 P 表示每个满足整除条件的大于 1 的自然数都是素数。",
+      "correspondence": "原刊 kφ(n) = n − 1 的整数可解性等价于自然数整除，乘法交换律消除乘数书写顺序的差别。所有素数 p 已满足 φ(p) = p − 1，因此原刊素性充要命题中待决的一向恰好等价于 ¬P。",
+      "definitions": "两种题面均采用欧拉函数 φ(n)。对 n > 1，Nat.totient n 按小于 n 的自然数计数，0 与 n 的最大公因数为 n，因此计数等于严格小于 n 的互素正整数个数。",
+      "hypotheses": "唯一候选 n 属于自然数。显式界 n > 1 使 ¬Prime n 等价于合数。原刊方程（1）的整数乘数 k 随候选 n 存在，并因 φ(n) 和 n − 1 同为正数而为正。",
+      "reviewer": "site-review-DEu-Eg8iRV0t0Vqr0reLvkbmUVsFG3_bax1BIg7e1Dg",
+      "scope": "整除的方向和全部合数候选均保留。Lehmer 的方程（2）涉及 n + 1。奇完全数是原刊中的类比。Norman 的群论结果只给出反例的必要条件和部分排除范围。",
+      "source_statement": "D. H. Lehmer 在《On Euler’s totient function》，Bulletin of the American Mathematical Society 38 卷第 10 期（1932），第 745 页方程（1）后首段，猜测该方程没有合数解。第 751 页总结给出已证范围。DOI 10.1090/S0002-9904-1932-05521-5。"
+    },
+    "dependencies": "Target.lean 第 1 行导入 Mathlib，第 3 至 5 行定义闭合 Prop。与 Formal Conjectures 固定声明的共同部分是命题体。此来源审核核对语义和字节，题仓固定提交的正式 CI 与同一运行及尝试的准入产物负责 elaboration 和发布验收。",
+    "domains": "Nat.totient 的输入将 n 固定为自然数，整除两侧也属于自然数。Lean 的整除内含依赖于 n 的自然数乘数。互素计数变量遍历严格小于 n 的正整数，即 1 至 n − 1。",
+    "nonvacuity": "大于 1 的合数确有实例，例如 4。它的欧拉函数值为 2，不能整除 3，说明整除条件会进一步筛选候选。任何满足全部条件的一个见证即足以证明 P。",
+    "preparer": "site-publication-0ffa7e426820cfac1e5741f580acaa98bc5d9825",
+    "reviewer": "site-review-DEu-Eg8iRV0t0Vqr0reLvkbmUVsFG3_bax1BIg7e1Dg",
+    "source_sha256": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58",
+    "target_digest": "e4b477235c4748559a87b8aeff12a1f5b47508e273da210291b52f25fc886f40"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. H. Lehmer"
+    ],
+    "locator": "Printed p. 745, opening paragraph after equation (1). See the closing summary on p. 751.",
+    "path": "README.md",
+    "prior_credit": "D. H. Lehmer proposed the conjecture and excluded composite solutions with fewer than seven distinct prime factors in the 1932 paper. Manuel Norman restated the existence problem in 2021. The Formal Conjectures authors supplied the pinned Lean formulation.",
+    "revision": "0ffa7e426820cfac1e5741f580acaa98bc5d9825",
+    "sha256": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58"
+  },
+  "source_digest": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58",
+  "sources": {
+    "README.md": {
+      "sha256": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1\n)\n",
+    "state": "preparing",
+    "target_digest": "e4b477235c4748559a87b8aeff12a1f5b47508e273da210291b52f25fc886f40"
+  },
+  "target_id": "proposition"
+}

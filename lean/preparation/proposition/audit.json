@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 和 1 被严格下界排除，后者的欧拉函数值为 1，原本可整除 1 − 1。最小允许值 2 是素数，合数条件排除它。",
+      "clause": "en-statement",
+      "conclusion": "这条英文问句与 P 同极性。P 成立即存在违反原刊素性判据的合数。由 ¬P 和素性可判定性得出整除蕴含素性，反向用素数的欧拉函数公式。",
+      "definitions": "composite natural number 在大于 1 的自然数域与 ¬Prime n 等价。φ 由 Nat.totient 表示，∣ 左侧是除数，右侧是被除数。",
+      "dependencies": "整除与方程（1）的换写只依赖 n > 1 时 n − 1 和 φ(n) 的正性以及自然数乘法交换律。固定上游命题体逐字相同，站内 elaboration 由正式准入 CI 验收。",
+      "hypotheses": "n>1 的严格下界与合数条件同时生效。原刊和冻结目标的候选没有素因子数量上限，故无需附加论文局部结论的前提。",
+      "nonvacuity": "例如 n = 4 可满足下界与合数条件，而 φ(4) = 2 不整除 3。合数域非空，存在量词要求真正满足等式的见证。",
+      "quantifiers": "There exist 对应外层 ∃，同一个 n 同时满足界、合数条件和整除。整除内的自然数乘数随 n 选择，原刊整数乘数因正性属于同一范围。",
+      "scope_and_credit": "权威原件是 Lehmer 1932 年印本第 745 页方程（1）后首段。第 751 页对少于七个不同素因子的排除是 Lehmer 的部分结果，登记归功准确。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "显式下界排除 0 和 1，确保 Lean 的自然数减法得到通常的 n − 1。n = 2 满足整除但因素性排除，合数 4 仍须单独检查整除。",
+      "clause": "zh-statement",
+      "conclusion": "中文题面问是否能找到反例，对应 P。否证 P 正回答原刊对所有合数的排除断言。原刊的另一向由素数 p 满足 φ(p) = p − 1 得到。",
+      "definitions": "「合数」在当前范围就是非素自然数，「整除」给出 φ(n) 为除数和 n − 1 为被除数。两处符号与 Lean 的参数和位置逐一对应。",
+      "dependencies": "同 revision 管理译文与冻结稿逐字一致。使用指定 KaTeX 0.19.1 核对三处数学输出为 n 大于 1、φ 作用于 n、n 减 1，正文「整除」给出关系方向。",
+      "hypotheses": "「合数」和文字中的严格下界是同一见证的并列条件。该范围覆盖含任意数量不同素因子的合数，也没有附加 Norman 的群论假设。",
+      "nonvacuity": "奇合数 561 虽满足原刊举出的 Fermat 同余，φ(561) = 320 并不整除 560。题面要求欧拉函数整除，单纯出现合数或同余例子均无法充当见证。",
+      "quantifiers": "中文「是否存在」对应 ∃，同一个 n 落在大于 1 的自然数内。整除等价于针对这个 n 存在乘数，否证于是涵盖每个合数候选。",
+      "scope_and_credit": "Norman 2021 年 arXiv 第一版摘要及第 1 页重述该存在性问题。第 2 页的定理 1.1、推论 1.1 和命题 1.2 对假定的反例给出必要条件，原始提问归 Lehmer。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格小于 n 排除端点 n。n > 1 时 gcd(n,n) = n，因此 n 本来也不会入计数。n = 1 的定义约定由主命题的显式下界避开。",
+      "clause": "en-totient",
+      "conclusion": "英文定义产生的自然数正是 Lean 整除关系左侧的 Nat.totient n，此值由 n 唯一确定，方程（1）中可另选的是乘数 k。",
+      "definitions": "Nat.totient n 对小于 n 且与 n 互素的自然数作有限计数。正整数版本删除了 0，而 n > 1 时 0 本来就不会被计数。",
+      "dependencies": "定义与 Lehmer 印本第 745 页方程（1）下方的互素计数相符。管理英文字段与冻结稿逐字一致，指定 KaTeX 成功渲染函数与两处变量。",
+      "hypotheses": "目标把计数限定在 n > 1 的实例，所以 gcd(0,n) = n 大于 1。此定义与题面共同使用该界，无需另假定 n 为素数、合数或平方自由才有意义。",
+      "nonvacuity": "候选 n > 1 时 1 位于计数区间并与 n 互素，因此 φ(n) 至少是 1。方程（1）一旦成立，正的 n − 1 就使乘数 k 为正。",
+      "quantifiers": "定义对每个候选 n 单独计数。被计数的另一变量遍历 1 至 n − 1 的正整数，并逐个检验与这个固定 n 的互素性。",
+      "scope_and_credit": "此定义沿用原刊明确采用的标准欧拉函数。Norman 第 1 页公式（1.1）给出同一函数的素因子积表达式，计数式和积式在正整数范围一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "小于 n 采用严格界，计算时只到 n − 1。n = 1 被题面排除，以免从该定义的正整数区间推得与 Mathlib 约定不同的计数。",
+      "clause": "zh-totient",
+      "conclusion": "定义所得 φ(n) 放在「整除」之前，确定自然数除数。后面的 n − 1 是由相同 n 得到的被除数，定义没有引入额外自由量。",
+      "definitions": "中文「互素」对应最大公因数为 1，Lean 的 Nat.totient n 对满足该条件的下界区间作计数。排除 0 后与正整数计数相同。",
+      "dependencies": "中文假设经同版管理译文和冻结稿对齐，指定 KaTeX 成功渲染 φ(n)、n、n。目标直接复用 Mathlib 的 Nat.totient。",
+      "hypotheses": "n > 1 来自冻结题面。它保证 0 与 n 的最大公因数严格大于 1，因此正整数措辞与自然数计数完全一致。",
+      "nonvacuity": "以合数 4 为例，区间内的 1 和 3 与 4 互素，得到计数 2。这与英文假设描述的集合相同，也展示 φ(n) 可用于实际整数整除。",
+      "quantifiers": "「个数」作用于全部小于给定 n 的正整数，并筛去与 n 不互素者。定义中的任一计数对象和题面的外层见证 n 是不同变量。",
+      "scope_and_credit": "Lehmer 第 745 页方程（1）下给出互素计数。冻结中文定义注明正整数计数，范围与原刊在 n > 1 的约定一致，归功仍指向原刊。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7693033b9dfc68face010355956bb526427418489dd186cb742c39e54bacfb30",
+  "repository": "lean4human/L4H-20261214-080333-2E2A-LehmerTotientProblem",
+  "reviewer_operation": "site-review-DEu-Eg8iRV0t0Vqr0reLvkbmUVsFG3_bax1BIg7e1Dg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立读过 D. H. Lehmer 原刊第 745、751 页扫描，并以 DOI 登记核对 1932 年第 38 卷第 10 期和页码。第 745 页方程（1）后原句为 “One is tempted to believe the stronger statement that (1) has no composite solutions or, in other words, the integer n is a prime if (and only if) φ(n) divides n − 1. We have not been able to establish this, however.” 句中的整数乘数 k 是针对同一个 n 的存在量词。目标 P 保留全部合数的搜索范围，证明 P 给出反例存在性，证明 ¬P 完成原刊未证的方向。第 751 页只排除不同素因子少于七个的合数，并汇总另一个方程（2）的八个解。第 745 页的奇完全数比较及 561 的 Fermat 同余也属于不同命题。Norman 的 arXiv:2106.11781v1 第 1 页重述存在问题，第 2 页定理 1.1、推论 1.1、命题 1.2 约束可能反例的 k、大小、不同素因子数和丰度指数，第 3 至 4 节证明相应部分结果并讨论后续研究。固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 LehmerTotient.lehmer_totient 第 35–37 行给出同一命题体，文件头标明 Apache-2.0，第 37 行使用 sorry。已核固定引文均未给出完整答案。同版管理详情仅给 Lehmer 的原刊引文标 original-conjecture，其余两条作背景。open-question、conjecture、number-theory、research-paper 和 classic-problems 对应原刊、数学内容和清单归类。本站来源审核为准入环节，题仓正式检查与同次验收产物确定实际准入，题仓验证并接纳的 P 或 ¬P 决定本站解答状态。",
+  "source_digest": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58",
+  "target_id": "proposition"
+}
