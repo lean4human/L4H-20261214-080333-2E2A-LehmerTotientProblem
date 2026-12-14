@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e4b477235c4748559a87b8aeff12a1f5b47508e273da210291b52f25fc886f40",
       "source": {
-        "revision": "ee912f78210797c70150f8079981a80c90f681d4",
+        "revision": "0ffa7e426820cfac1e5741f580acaa98bc5d9825",
         "path": "README.md",
-        "sha256": "9c1b08fb8bbc6efa0e977235a1387a491ef45b9e0c78e3c2ba4470a50dd62753",
+        "sha256": "8ebf58906103b7d1c01421b6c3352d19b4758e82099bec601b07a35659eafd58",
         "authors": [
           "D. H. Lehmer"
         ],
