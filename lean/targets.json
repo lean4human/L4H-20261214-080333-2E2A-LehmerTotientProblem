@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-080333-2E2A-LehmerTotientProblem",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e4b477235c4748559a87b8aeff12a1f5b47508e273da210291b52f25fc886f40",
+      "source": {
+        "revision": "ee912f78210797c70150f8079981a80c90f681d4",
+        "path": "README.md",
+        "sha256": "9c1b08fb8bbc6efa0e977235a1387a491ef45b9e0c78e3c2ba4470a50dd62753",
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Printed p. 745, opening paragraph after equation (1). See the closing summary on p. 751.",
+        "prior_credit": "D. H. Lehmer proposed the conjecture and excluded composite solutions with fewer than seven distinct prime factors in the 1932 paper. Manuel Norman restated the existence problem in 2021. The Formal Conjectures authors supplied the pinned Lean formulation."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a composite natural number $n>1$ such that $\\varphi(n)$ divides $n-1$?",
+          "title": "Lehmer’s totient problem",
+          "value": "A proof would establish that a composite counterexample to Lehmer’s conjecture exists. A disproof would rule out all such counterexamples and establish the conjecture."
+        },
+        "zh": {
+          "statement": "是否存在合数 $n>1$，使得 $\\varphi(n)$ 整除 $n-1$？",
+          "title": "Lehmer 欧拉函数问题",
+          "value": "证明这一命题即可确认存在 Lehmer 猜想的合数反例。否证这一命题即可排除所有此类反例，从而证明猜想。"
+        }
+      }
+    }
+  }
 }
