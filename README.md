@@ -1,3 +1,19 @@
+# Lehmer’s totient problem
+
+## Original statement
+
+Does there exist a composite natural number $n>1$ such that $\varphi(n)$ divides $n-1$?
+
+## Source or original work
+
+D. H. Lehmer, On Euler’s totient function, Bulletin of the American Mathematical Society, 1932, printed p. 745, discussion after equation (1).
+
+## Definitions and assumptions
+
+Euler’s totient function $\varphi(n)$ counts the positive integers less than $n$ that are coprime to $n$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
